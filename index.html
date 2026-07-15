@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealmForge Interactive</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0d0d0d;
+            color: #e0d5c0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            padding: 3rem 1.5rem;
+        }
+        header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+            border-bottom: 1px solid #2a2a1e;
+        }
+        .logo-mark {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            color: #d4a853;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .logo-mark span {
+            display: block;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.35em;
+            color: #8a7f6b;
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #a39880;
+            max-width: 500px;
+            margin: 1rem auto 0;
+            font-weight: 300;
+        }
+        section { margin: 3rem 0; }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #d4a853;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.02em;
+        }
+        .project-card {
+            background: #141410;
+            border: 1px solid #2a2a1e;
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: border-color 0.2s ease;
+        }
+        .project-card:hover { border-color: #d4a85340; }
+        .project-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f0e6d0;
+            margin-bottom: 0.5rem;
+        }
+        .project-card .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: #d4a85320;
+            color: #d4a853;
+            border: 1px solid #d4a85330;
+            margin-bottom: 0.75rem;
+        }
+        .project-card p {
+            color: #a39880;
+            font-size: 0.95rem;
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.1rem;
+            background: #141410;
+            border: 1px solid #2a2a1e;
+            border-radius: 8px;
+            color: #c8bda0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .link-card:hover {
+            border-color: #d4a85360;
+            color: #d4a853;
+            background: #1a1a14;
+        }
+        .link-card .arrow {
+            margin-left: auto;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+        .link-card:hover .arrow { opacity: 1; }
+        .email-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .email-form input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            background: #141410;
+            border: 1px solid #2a2a1e;
+            border-radius: 6px;
+            color: #e0d5c0;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .email-form input:focus { border-color: #d4a85360; }
+        .email-form input::placeholder { color: #5a5548; }
+        .email-form button {
+            padding: 0.7rem 1.25rem;
+            background: #d4a853;
+            color: #0d0d0d;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .email-form button:hover { background: #e0b85e; }
+        .status-note {
+            font-size: 0.8rem;
+            color: #5a5548;
+            margin-top: 0.5rem;
+        }
+        footer {
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2a2a1e;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5a5548;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 1.5rem 1rem; }
+            header { padding: 2rem 0 1.5rem; }
+            .logo-mark { font-size: 2.25rem; }
+            .email-form { flex-direction: column; }
+            .links-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo-mark">RealmForge<span>Interactive</span></div>
+        <p class="tagline">Building AI-native mobile games where every player's world is unique</p>
+    </header>
+    <section>
+        <h2>Now in development</h2>
+        <div class="project-card">
+            <div class="badge">AI Kingdom Builder</div>
+            <h3>AI Kingdom Builder</h3>
+            <p>A strategy game where each kingdom evolves through AI-driven narratives, unique procedural landscapes, and emergent gameplay &mdash; no two playthroughs are ever the same. Coming to iOS and Android.</p>
+        </div>
+    </section>
+    <section>
+        <h2>Connect</h2>
+        <div class="links-grid">
+            <a href="https://github.com/realmforge-interactive" class="link-card" target="_blank" rel="noopener">GitHub Organization<span class="arrow">&rarr;</span></a>
+            <a href="https://github.com/realmforge-interactive/ai-kingdom-builder" class="link-card" target="_blank" rel="noopener">Kingdom Builder Repo<span class="arrow">&rarr;</span></a>
+            <a href="https://github.com/realmforge-interactive/docs" class="link-card" target="_blank" rel="noopener">Company Docs<span class="arrow">&rarr;</span></a>
+        </div>
+    </section>
+    <section>
+        <h2>Stay updated</h2>
+        <form class="email-form" onsubmit="alert('Email signup coming soon!'); return false;">
+            <input type="email" placeholder="your@email.com" required aria-label="Email address">
+            <button type="submit">Subscribe</button>
+        </form>
+        <p class="status-note">Launch announcements, dev diaries, and early access opportunities.</p>
+    </section>
+    <footer>&copy; 2026 RealmForge Interactive. All rights reserved.</footer>
+</div>
+</body>
+</html>
